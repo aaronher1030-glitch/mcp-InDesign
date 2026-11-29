@@ -9,6 +9,23 @@ Built on [theloniuser/indesign-uxp-server](https://github.com/theloniuser/indesi
 which forked [zachshallbetter/indesign-mcp-server](https://github.com/zachshallbetter/indesign-mcp-server)
 (the AppleScript original) and moved execution inside InDesign via UXP.
 
+## Start here
+
+- **New user:** read the [Download & Install Guide (Word)](docs/InDesignAaronV1.1-Download-Install-Guide.docx).
+  It explains the requirements, signed installer, MCP-client restart, Copilot
+  setup, `.ccx` fallback, installation check, and uninstall in plain language.
+- **Using an external MCP client:** follow [MCP client instructions](docs/MCP_INSTRUCTIONS.md).
+- **Building or maintaining the project:** follow [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Release status
+
+No signed public installer is currently listed on
+[GitHub Releases](https://github.com/aaronher1030-glitch/mcp-InDesign/releases).
+The signed-installer quick start below describes the supported end-user path
+once a release is published. Until then, use the
+[manual / developer setup](#manual--developer-setup) or ask the maintainer for
+a verified installer.
+
 ## Demo
 
 Simulated walkthrough of the included Copilot UI and safety workflow—not a live
@@ -49,10 +66,8 @@ start and no Node installation required on the target machine.
 ## Quick start — signed per-user installer
 
 1. Launch Adobe InDesign once.
-2. From a trusted release, download and run
-   `InDesignAaronV1.1-<version>-windows-setup.exe`. The current release pipeline
-   emits the signed asset as
-   `InDesignAaronV1.1-<version>-windows-setup-signed.exe`; use that signed file,
+2. When a signed release is published, download and run
+   `InDesignAaronV1.1-<version>-windows-setup-signed.exe`. Use that signed file,
    not an `-unsigned.exe` developer build.
 3. Accept the Windows and Adobe prompts. Setup installs per user under
    `%LOCALAPPDATA%\Programs\InDesignAaronV1.1`; it does not require administrator

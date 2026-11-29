@@ -1,14 +1,20 @@
 # InDesignAaronV1.1 — MCP client instructions
 
+For a nontechnical walkthrough, use the
+[Download & Install Guide (Word)](InDesignAaronV1.1-Download-Install-Guide.docx).
+It covers the installer, Copilot panel, `.ccx` fallback, checks, and uninstall.
+
+> **Release status:** No signed public installer is currently listed on the
+> project's GitHub Releases page. The normal installer path below applies once
+> a signed release is published.
+
 ## Setup
 
 ### Normal path: signed per-user installer
 
 1. On Windows 10/11 x64, install Adobe InDesign 2023 (18.0) or newer and launch
    it once so Creative Cloud can finish registration.
-2. From a trusted release, download and run
-   `InDesignAaronV1.1-<version>-windows-setup.exe`. The current pipeline emits
-   the signed release asset as
+2. When a signed release is published, download and run
    `InDesignAaronV1.1-<version>-windows-setup-signed.exe`; do not substitute an
    `-unsigned.exe` developer build.
 3. Accept the Windows and Adobe prompts. Setup installs per user, registers the
