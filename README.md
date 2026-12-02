@@ -11,6 +11,8 @@ which forked [zachshallbetter/indesign-mcp-server](https://github.com/zachshallb
 
 ## Start here
 
+- **No API key yet?** [Get an API key](docs/GET-AN-API-KEY.md) — plain steps,
+  no technical setup. The panel can open the right page for you.
 - **New user:** read the [Download & Install Guide (Word)](docs/InDesignAaronV1.1-Download-Install-Guide.docx).
   It explains the requirements, signed installer, MCP-client restart, Copilot
   setup, `.ccx` fallback, installation check, and uninstall in plain language.
@@ -75,10 +77,12 @@ start and no Node installation required on the target machine.
 4. Restart Claude Desktop, Cursor, or Qoder so the client reloads its MCP
    configuration.
 5. Open InDesign **Window → Plugins → InDesign Copilot**.
-6. In the panel's **Model** section, enter the model ID and API key, then send a
-   message. API keys are held in memory for the active chat session, are sent
-   only to the configured model endpoint, and are not saved by the panel or
-   installer.
+6. Press **Model**, choose your provider, then press **Get an API key**. Your
+   browser opens the provider's key page: sign in, create a key, copy it, and
+   paste it into the panel. The base URL and model fill in for you. API keys
+   are held in memory for the active chat session, are sent only to the
+   provider you chose, and are not saved by the panel or installer. Full
+   walkthrough: [Get an API key](docs/GET-AN-API-KEY.md).
 
 ### What setup does
 

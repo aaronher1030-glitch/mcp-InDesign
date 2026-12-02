@@ -23,9 +23,11 @@ It covers the installer, Copilot panel, `.ccx` fallback, checks, and uninstall.
    is established; continue only when the release source is trusted.
 4. Restart Claude Desktop, Cursor, or Qoder so the client reloads its MCP
    configuration.
-5. Open InDesign **Window → Plugins → InDesign Copilot**. In the panel's
-   **Model** section, enter the model ID and API key. API keys are held in memory
-   for the active chat session and are not persisted by the panel or installer.
+5. Open InDesign **Window → Plugins → InDesign Copilot**. Press **Model**, choose
+   your provider, press **Get an API key**, and paste the key you copy. Base URL
+   and model fill in for you, so no technical setup is needed. API keys are held
+   in memory for the active chat session and are not persisted by the panel or
+   installer. See [Get an API key](GET-AN-API-KEY.md).
 6. Run the Start Menu shortcut **Check Installation**, or run
    `%LOCALAPPDATA%\Programs\InDesignAaronV1.1\InDesignAaronV1.1.exe --doctor`,
    to inspect InDesign discovery, bridge status, and the reported plugin

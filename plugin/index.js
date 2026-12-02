@@ -5,6 +5,49 @@ const BRIDGE_HTTP = "http://127.0.0.1:3000";
 const BRIDGE_WS = "ws://127.0.0.1:3001";
 const SETTINGS_KEY = "indesign-copilot-settings";
 
+// Beginner defaults: choosing a provider fills in the base URL, a current
+// model id and the page where the user can create an API key.
+const PROVIDERS = {
+  openai: {
+    label: "OpenAI",
+    baseUrl: "https://api.openai.com/v1",
+    model: "gpt-4.1",
+    keyUrl: "https://platform.openai.com/api-keys",
+  },
+  anthropic: {
+    label: "Anthropic (Claude)",
+    baseUrl: "https://api.anthropic.com",
+    model: "claude-sonnet-4-5",
+    keyUrl: "https://console.anthropic.com/settings/keys",
+  },
+};
+
+function selectedProviderKey() {
+  return document.getElementById("provider").value === "anthropic" ? "anthropic" : "openai";
+}
+
+function providerDefaults() {
+  return PROVIDERS[selectedProviderKey()];
+}
+
+function applyProviderDefaults(force) {
+  const defaults = providerDefaults();
+  const baseUrlEl = document.getElementById("baseUrl");
+  const modelEl = document.getElementById("model");
+  if (force || !baseUrlEl.value.trim()) baseUrlEl.value = defaults.baseUrl;
+  if (force || !modelEl.value.trim()) modelEl.value = defaults.model;
+}
+
+function openApiKeyPage() {
+  const defaults = providerDefaults();
+  try {
+    require("uxp").shell.openExternal(defaults.keyUrl);
+    activityEl.textContent = `Opened ${defaults.label} in your browser. Create a key, copy it, then paste it here.`;
+  } catch (e) {
+    activityEl.textContent = `Open ${defaults.keyUrl} in your browser, create a key, copy it, then paste it here.`;
+  }
+}
+
 const statusEl = document.getElementById("status");
 const logEl = document.getElementById("log");
 const emptyEl = document.getElementById("empty");
@@ -129,6 +172,7 @@ function connectToBridge() {
 
 function loadSettings() {
   document.getElementById("apiKey").value = "";
+  applyProviderDefaults(false);
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
     if (!raw) return;
@@ -455,7 +499,7 @@ async function sendMessage(text) {
   const settings = currentSettings();
   if (!settings.model) {
     settingsEl.classList.add("open");
-    activityEl.textContent = "Open Model and enter the model name for your API key.";
+    activityEl.textContent = "In Model, choose your provider, paste your API key, then press Send.";
     return;
   }
   messages.push({ role: "user", content: text });
@@ -504,6 +548,15 @@ document.getElementById("settingsBtn").addEventListener("click", () => {
 });
 
 document.getElementById("saveSettings").addEventListener("click", saveSettings);
+
+document.getElementById("provider").addEventListener("change", () => applyProviderDefaults(true));
+
+document.getElementById("useDefaultsBtn").addEventListener("click", () => {
+  applyProviderDefaults(true);
+  activityEl.textContent = "Filled in the recommended base URL and model. Paste your API key, then press Send.";
+});
+
+document.getElementById("getKeyBtn").addEventListener("click", openApiKeyPage);
 
 document.getElementById("clearBtn").addEventListener("click", () => {
   if (turnAbort) turnAbort.abort();

@@ -8,16 +8,28 @@ Open InDesign Copilot
    open the Start Menu shortcut named "InDesign Copilot".
 3. In InDesign, choose Window → Plugins → InDesign Copilot.
 
-Enter a model and API key
--------------------------
-Open the Model section in the panel, enter the model ID for your provider and
-its API key, then send a message. API keys are not saved by the panel or the
-installer; they are held in memory only.
+Get an API key (no technical steps)
+-----------------------------------
+1. In InDesign, open Window > Plugins > InDesign Copilot, then press Model.
+2. Choose your provider: OpenAI (or compatible), or Anthropic (Claude).
+3. Press "Get an API key". Your browser opens the provider key page. Sign in,
+   or create a free account, then press "Create new secret key".
+4. Copy the key (it starts with sk-), paste it into the API key box, and send
+   your first message. Base URL and model are filled in for you.
+
+The provider bills API use to your own account; a paid account or a few dollars
+of credit may be required. The key is used only for your messages, is sent only
+to the provider you chose, and is cleared from the panel after each reply. Keep
+a copy in a password manager and paste it again in a new InDesign session.
+API keys are not saved by the panel or installer; they are held in memory only.
+The installer never asks for or stores an API key.
+
+Optional bridge token (advanced)
+--------------------------------
 Settings such as the model and optional bridge token can be saved by the panel.
 The optional bridge token is a bearer credential, not a non-secret setting:
 anyone who obtains it may authenticate to the local bridge. Protect it like a
-password. API keys are not saved by the panel or installer; they are held in
-memory only. The installer never asks for or stores an API key.
+password. Leave it blank unless you set BRIDGE_TOKEN and need it.
 
 MCP clients and mcp-config.json
 ------------------------------

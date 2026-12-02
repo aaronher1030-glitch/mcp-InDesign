@@ -586,7 +586,7 @@ function loadPluginHarness() {
     'status', 'log', 'empty', 'activity', 'settings', 'input', 'send', 'approval',
     'approvalSummary', 'approvalPages', 'approvalPlan', 'approveBtn', 'cancelBtn',
     'provider', 'baseUrl', 'model', 'apiKey', 'bridgeToken', 'settingsBtn',
-    'saveSettings', 'clearBtn', 'composer',
+    'saveSettings', 'clearBtn', 'composer', 'getKeyBtn', 'useDefaultsBtn',
   ];
   for (const id of ids) elements.set(id, makeElement());
   let setup;

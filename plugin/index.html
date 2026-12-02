@@ -106,7 +106,8 @@
       font: 10px/1.4 monospace;
     }
     #approval .muted { opacity: 0.75; }
-    #approval .row { display: flex; gap: 6px; margin-top: 2px; }
+    #approval .row, #settings .row { display: flex; gap: 6px; margin-top: 2px; }
+    #settings .row button { flex: 1; }
     #approval #approveBtn { background: #4a7c59; border-color: #5d9970; }
   </style>
 </head>
@@ -120,23 +121,28 @@
   <section id="settings">
     <label>Provider
       <select id="provider">
-        <option value="openai">OpenAI-compatible</option>
-        <option value="anthropic">Anthropic</option>
+        <option value="openai">OpenAI (or compatible)</option>
+        <option value="anthropic">Anthropic (Claude)</option>
       </select>
     </label>
     <label>Base URL
-      <input id="baseUrl" type="text" placeholder="https://api.openai.com/v1" />
+      <input id="baseUrl" type="text" placeholder="Filled in for you" />
     </label>
     <label>Model
-      <input id="model" type="text" placeholder="gpt-4.1, claude-sonnet-4-5, or any id" />
+      <input id="model" type="text" placeholder="Filled in for you" />
     </label>
     <label>API key
-      <input id="apiKey" type="password" placeholder="Memory only; never saved" autocomplete="off" />
+      <input id="apiKey" type="password" placeholder="Paste here - never saved" autocomplete="off" />
     </label>
     <label>Bridge token (optional)
       <input id="bridgeToken" type="password" placeholder="Only if BRIDGE_TOKEN is set" autocomplete="off" />
     </label>
-    <p>OpenAI-compatible also covers OpenRouter, Groq, Together, Ollama, LM Studio, and Gemini’s OpenAI endpoint. The key is sent only to that URL, through this computer, and is cleared after the request. Saving settings never stores it.</p>
+    <p>OpenAI-compatible also covers OpenRouter, Groq, Together, Ollama, LM Studio, and Gemini’s OpenAI endpoint. The key is used only for your messages and is never saved by the panel or the installer.</p>
+    <p><strong>New here?</strong> Choose your provider, press <strong>Get an API key</strong>, sign in, create the key, copy it, then paste it above. Base URL and model fill in for you.</p>
+    <div class="row">
+      <button id="getKeyBtn" type="button">Get an API key</button>
+      <button id="useDefaultsBtn" type="button">Use recommended settings</button>
+    </div>
     <button id="saveSettings" type="button">Save</button>
   </section>
   <section id="approval">
